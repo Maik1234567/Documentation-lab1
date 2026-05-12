@@ -1,0 +1,64 @@
+{{> header}}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Інтерв'ю</h1>
+  <a href="/interviews/new" class="btn btn-primary">+ Нове інтерв'ю</a>
+</div>
+
+<form method="get" action="/interviews" class="row g-2 mb-4">
+  <div class="col-auto">
+    <label for="result" class="col-form-label">Фільтр за результатом:</label>
+  </div>
+  <div class="col-auto">
+    <select class="form-select" id="result" name="result" onchange="this.form.submit()">
+      <option value="">Всі</option>
+      {{#each results}}
+        <option value="{{this}}" {{#if (eq this ../selectedResult)}}selected{{/if}}>{{this}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{#if selectedResult}}
+    <div class="col-auto">
+      <a href="/interviews" class="btn btn-outline-secondary">Очистити</a>
+    </div>
+  {{/if}}
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Вакансія</th>
+          <th>Кандидат</th>
+          <th>Дата інтерв'ю</th>
+          <th>Результат</th>
+          <th class="text-end">Дії</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each interviews}}
+          <tr>
+            <td><code>{{shortId id}}</code></td>
+            <td>{{#if job}}{{job.title}}{{else}}—{{/if}}</td>
+            <td>{{#if candidate}}{{candidate.name}}{{else}}—{{/if}}</td>
+            <td>{{formatDate interviewDate}}</td>
+            <td><span class="badge bg-{{statusBadge result}}">{{result}}</span></td>
+            <td class="text-end">
+              <a href="/interviews/{{id}}" class="btn btn-sm btn-outline-primary">Переглянути</a>
+              <a href="/interviews/{{id}}/edit" class="btn btn-sm btn-outline-secondary">Редагувати</a>
+              <form method="post" action="/interviews/{{id}}/delete" class="d-inline" onsubmit="return confirm('Видалити це інтерв\'ю?');">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+              </form>
+            </td>
+          </tr>
+        {{else}}
+          <tr><td colspan="6" class="text-center text-muted py-4">Інтерв'ю не знайдено.</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{{> footer}}
