@@ -1,0 +1,96 @@
+{{> header}}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Деталі інтерв'ю</h1>
+  <div>
+    <a href="/interviews" class="btn btn-outline-secondary">Назад</a>
+    <a href="/interviews/{{interview.id}}/edit" class="btn btn-primary">Редагувати</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h5 class="mb-0">Інформація про інтерв'ю</h5>
+      </div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-4">ID</dt>
+          <dd class="col-sm-8"><code>{{interview.id}}</code></dd>
+
+          <dt class="col-sm-4">Дата</dt>
+          <dd class="col-sm-8">{{formatDate interview.interviewDate}}</dd>
+
+          <dt class="col-sm-4">Результат</dt>
+          <dd class="col-sm-8"><span class="badge bg-{{statusBadge interview.result}}">{{interview.result}}</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h5 class="mb-0">Вакансія</h5>
+      </div>
+      <div class="card-body">
+        {{#if interview.job}}
+          <dl class="row mb-0">
+            <dt class="col-sm-4">ID</dt>
+            <dd class="col-sm-8"><code>{{shortId interview.job.id}}</code></dd>
+
+            <dt class="col-sm-4">Назва</dt>
+            <dd class="col-sm-8">{{interview.job.title}}</dd>
+
+            <dt class="col-sm-4">Опис</dt>
+            <dd class="col-sm-8">
+              <small class="text-muted">{{interview.job.description}}</small>
+            </dd>
+          </dl>
+        {{else}}
+          <p class="text-muted mb-0">Вакансія не знайдена.</p>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h5 class="mb-0">Кандидат</h5>
+      </div>
+      <div class="card-body">
+        {{#if interview.candidate}}
+          <dl class="row mb-0">
+            <dt class="col-sm-4">ID</dt>
+            <dd class="col-sm-8"><code>{{shortId interview.candidate.id}}</code></dd>
+
+            <dt class="col-sm-4">ІМ'Я</dt>
+            <dd class="col-sm-8">{{interview.candidate.name}}</dd>
+
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8"><a href="mailto:{{interview.candidate.email}}">{{interview.candidate.email}}</a></dd>
+          </dl>
+        {{else}}
+          <p class="text-muted mb-0">Кандидат не знайдений.</p>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-danger">
+      <div class="card-header bg-light">
+        <h5 class="mb-0">Дії</h5>
+      </div>
+      <div class="card-body">
+        <form method="post" action="/interviews/{{interview.id}}/delete" onsubmit="return confirm('Видалити це інтерв\'ю? Цю дію не можна скасувати.');">
+          <button type="submit" class="btn btn-danger w-100">Видалити інтерв'ю</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{> footer}}
